@@ -45,5 +45,6 @@ Highlights
 Authors
 ------
 Łukasz Kułacz - initial implementation, testing, documentation
+wojtekm30 - debugging, profiling, documentation updates, GitHub Pages CI
 
 """

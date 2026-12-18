@@ -22,6 +22,16 @@ class Manager:
     """
     Manager class responsible for loading data and providing methods
     to manage apartments, tenants, transfers, bills, and apartment events.
+
+    Attributes:
+    -----------
+        parameters (Parameters): Configuration parameters and file paths.
+        apartments (dict[str, Apartment]): Loaded apartments indexed by key.
+        tenants (dict[str, Tenant]): Loaded tenants indexed by key.
+        transfers (list[Transfer]): List of all financial transfers.
+        bills (list[Bill]): List of all apartment bills.
+        tenants_blacklist (list[TenantBlacklistEntry]): Blacklisted tenants.
+        apartment_events (list[ApartmentEvent]): Optional apartment events.
     """
 
     def __init__(self, parameters: Parameters):
@@ -169,7 +179,23 @@ class Manager:
         return output
 
     def calculate_tax(self, year: int, month: int, tax_rate: float) -> float:
-        """Calculate the tax amount based on the total income from transfers."""
+        """Calculate the tax amount based on the total income from transfers.
+
+        Args:
+        ----
+            year (int): Settlement year.
+            month (int): Settlement month (1-12).
+            tax_rate (float): Tax rate multiplier (e.g. 0.085 for 8.5%).
+
+        Returns:
+        -------
+            float: Calculated tax rounded to full PLN.
+
+        Example:
+        -------
+            >>> manager = Manager(Parameters())
+            >>> manager.calculate_tax(year=2025, month=1, tax_rate=0.085)
+        """
         total_income = sum(
             transfer.amount_pln
             for transfer in self.transfers
@@ -193,7 +219,21 @@ class Manager:
         return total_deposits - total_due
 
     def get_annual_balance(self, year: int) -> float:
-        """Calculate the annual balance for a given year based on transfers and bills."""
+        """Calculate the annual balance for a given year based on transfers and bills.
+
+        Args:
+        ----
+            year (int): The year for which to calculate the balance.
+
+        Returns:
+        -------
+            float: The annual balance (total income minus total bills).
+
+        Example:
+        -------
+            >>> manager = Manager(Parameters())
+            >>> manager.get_annual_balance(year=2025)
+        """
         total_income = sum(
             transfer.amount_pln
             for transfer in self.transfers
